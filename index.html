@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Analyze product return rates and reasons from a retail order extract, locally in the browser."><title>ReturnLens | Retail Returns</title>
+<link rel="stylesheet" href="styles.css"><script type="module" src="src/dashboard.mjs"></script></head>
+<body>
+<a class="skip" href="#results">Skip to results</a>
+<header class="shell hero"><p class="brand">RETURNLENS <span> / OPERATIONS ANALYTICS</span></p><h1>Find what’s coming back.</h1><p class="intro">See which products drive returns, compare rates with volume, and investigate the reasons behind them.</p></header>
+<main class="shell">
+<section class="panel tools" aria-labelledby="import-heading">
+<div><h2 id="import-heading">Choose an order extract</h2><p>CSV or JSON, up to 10 MB. Your file stays in this tab.</p><label for="file">Import a file</label><input type="file" id="file" accept=".csv,.json"></div>
+<button type="button" id="sample">Load sample data</button>
+<p id="status" class="status" role="status" aria-live="polite"></p><p id="error" class="error" role="alert" hidden></p>
+</section>
+<section id="results" aria-labelledby="results-title" tabindex="-1" hidden>
+<div class="section-head"><h2 id="results-title">Return overview</h2><p>Rates cover all lines in the loaded extract.</p></div>
+<div class="metrics">
+<div class="panel metric"><h3>Unit return rate</h3><strong id="rate-units"></strong><p id="units-detail"></p></div>
+<div class="panel metric"><h3>Order return rate</h3><strong id="rate-orders"></strong><p id="orders-detail"></p></div>
+<div class="panel metric"><h3>Products</h3><strong id="product-count"></strong><p>Unique SKUs in the extract</p></div>
+</div>
+<section class="panel products" aria-labelledby="products-heading">
+<div class="section-head"><h2 id="products-heading">Product breakdown</h2><p>Start with volume, then compare rates.</p></div>
+<div class="filters"><div><label for="sku">Filter by SKU</label><input type="search" id="sku" placeholder="e.g. BAG"></div><div><label for="sort">Rank products by</label><select id="sort"><option value="volume">Returned units</option><option value="rate">Unit return rate</option><option value="sku">SKU (A to Z)</option></select></div><button type="button" id="csv">Export filtered CSV</button></div>
+<p id="matches" aria-live="polite"></p>
+<div class="table-wrap" role="region" aria-label="Product returns table" tabindex="0"><table><caption class="sr">Sold and returned units, rates and reasons, by product</caption><thead><tr><th scope="col">SKU</th><th scope="col">Sold</th><th scope="col">Returned</th><th scope="col">Unit rate</th><th scope="col">Return reasons</th></tr></thead><tbody id="product-rows"></tbody></table></div>
+<button type="button" id="more" hidden>Show more products</button>
+</section>
+</section>
+<details class="panel guide"><summary>Input format and limitations</summary><p>One row per order line, including lines with zero returns. Required columns: <code>order_id, line_id, sku, sold_units, returned_units</code>; optional: <code>reason</code>. Do not include customer names or contact details.</p><p>Use a consistent order cohort. These figures describe observed returns, not causes, financial loss or future demand.</p><a href="examples/returns.csv" download>Download the sample CSV</a> · <a href="examples/returns.json" download>Download the sample JSON</a></details>
+</main><footer class="shell">ReturnLens · Data processed locally, with no account or upload.</footer></body></html>

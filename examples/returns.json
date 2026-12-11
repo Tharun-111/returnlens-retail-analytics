@@ -1,0 +1,39 @@
+[
+  {
+    "order_id": "A",
+    "line_id": "1",
+    "sku": "BAG",
+    "sold_units": 3,
+    "returned_units": 2,
+    "reason": "Defect"
+  },
+  {
+    "order_id": "A",
+    "line_id": "2",
+    "sku": "MUG",
+    "sold_units": 1,
+    "returned_units": 0
+  },
+  {
+    "order_id": "B",
+    "line_id": "1",
+    "sku": "BAG",
+    "sold_units": 6,
+    "returned_units": 0
+  },
+  {
+    "order_id": "C",
+    "line_id": "1",
+    "sku": "BAG",
+    "sold_units": 1,
+    "returned_units": 1
+  },
+  {
+    "order_id": "C",
+    "line_id": "2",
+    "sku": "MUG",
+    "sold_units": 1,
+    "returned_units": 1,
+    "reason": "Changed mind"
+  }
+]

@@ -1,0 +1,6 @@
+order_id,line_id,sku,sold_units,returned_units,reason
+A,1,BAG,3,2,Defect
+A,2,MUG,1,0,
+B,1,BAG,6,0,
+C,1,BAG,1,1,
+C,2,MUG,1,1,Changed mind
