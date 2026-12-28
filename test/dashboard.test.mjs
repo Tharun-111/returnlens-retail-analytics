@@ -12,7 +12,7 @@ class Element {
   remove() {}
 }
 test('dashboard sample, filter, sort, export, bad file, size cap and reset', async () => {
-  const ids = ['results','status','error','rate-units','rate-orders','units-detail','orders-detail','product-count','sku','sort','matches','csv','more','product-rows','file','sample'];
+  const ids = ['results','status','error','rate-units','rate-orders','units-detail','orders-detail','product-count','sku','sort','min-sold','matches','csv','more','product-rows','file','sample'];
   const el = Object.fromEntries(ids.map(id=>[id,new Element()]));
   const body = new Element();
   const sample = JSON.parse(await readFile(new URL('../examples/returns.json', import.meta.url),'utf8'));
@@ -26,6 +26,14 @@ test('dashboard sample, filter, sort, export, bad file, size cap and reset', asy
   assert.equal(firstSku(),'BAG');
   el.sort.value='rate'; el.sort.listeners.change();
   assert.equal(firstSku(),'MUG');
+  el['min-sold'].value='5'; el['min-sold'].listeners.change();
+  assert.equal(firstSku(),'BAG');
+  assert.equal(el['rate-units'].textContent,'33.3%');
+  assert.equal(el.matches.textContent,'Showing 1 of 1 matching products.');
+  el['min-sold'].value='25'; el['min-sold'].listeners.change();
+  assert.equal(el.csv.disabled,true);
+  assert.equal(el.matches.textContent,'No products match these filters.');
+  el['min-sold'].value='0'; el['min-sold'].listeners.change();
   el.sku.value='bag'; el.sku.listeners.input();
   assert.equal(firstSku(),'BAG');
   assert.equal(el.matches.textContent,'Showing 1 of 1 matching products.');
@@ -51,4 +59,5 @@ test('dashboard sample, filter, sort, export, bad file, size cap and reset', asy
   assert.equal(el['rate-units'].textContent,'33.3%');
   await el.sample.listeners.click();
   assert.match(el.status.textContent,/synthetic sample/);
+  assert.equal(el['min-sold'].value,'0');
 });

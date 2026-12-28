@@ -1,5 +1,6 @@
 import { summarizeReturns } from './returns.mjs';
 import { parseInput, summaryCsv } from './csv.mjs';
+import { filterProducts } from './product-view.mjs';
 const $ = id => document.getElementById(id);
 const MAX_BYTES = 10_000_000, PAGE = 100;
 const number = new Intl.NumberFormat('en');
@@ -23,20 +24,15 @@ function setData(raw, title) {
   $('units-detail').textContent = `${number.format(t.returnedUnits)} of ${number.format(t.soldUnits)} units returned`;
   $('orders-detail').textContent = `${number.format(t.returnedOrders)} of ${number.format(t.orders)} orders had returns`;
   $('product-count').textContent = number.format(model.products.length);
-  $('sku').value = ''; $('sort').value = 'volume'; shown = PAGE;
+  $('sku').value = ''; $('sort').value = 'volume'; $('min-sold').value = '0'; shown = PAGE;
   $('status').textContent = `Loaded ${title}.`;
   $('results').hidden = false;
   render();
 }
 function render() {
   if (!model) return;
-  const search = $('sku').value.trim().toLowerCase();
-  const order = $('sort').value;
-  const bySku = (a,b) => a.sku.localeCompare(b.sku, 'en');
-  visible = model.products.filter(row => row.sku.toLowerCase().includes(search));
-  if (order === 'rate') visible.sort((a,b)=> b.unitReturnRate-a.unitReturnRate || b.returnedUnits-a.returnedUnits || bySku(a,b));
-  if (order === 'sku') visible.sort(bySku);
-  $('matches').textContent = visible.length ? `Showing ${number.format(Math.min(shown,visible.length))} of ${number.format(visible.length)} matching products.` : 'No products match this SKU.';
+  visible = filterProducts(model.products, {sku: $('sku').value, order: $('sort').value, minSold: Number($('min-sold').value)});
+  $('matches').textContent = visible.length ? `Showing ${number.format(Math.min(shown,visible.length))} of ${number.format(visible.length)} matching products.` : 'No products match these filters.';
   $('csv').disabled = visible.length === 0; $('more').hidden = shown >= visible.length;
   const fragment = document.createDocumentFragment();
   for (const product of visible.slice(0, shown)) {
@@ -73,7 +69,7 @@ $('file').addEventListener('change', async () => {
     if (id === run) setData(parseInput(text,file.name), file.name);
   } catch (e) { if (id === run) error(e.message); }
 });
-for (const id of ['sku','sort']) $(id).addEventListener(id==='sku'?'input':'change',()=>{shown=PAGE; render();});
+for (const id of ['sku','sort','min-sold']) $(id).addEventListener(id==='sku'?'input':'change',()=>{shown=PAGE; render();});
 $('more').addEventListener('click',()=>{shown+=PAGE;render(); if ($('more').hidden) $('sku').focus();});
 $('csv').addEventListener('click',()=>{
   if (!visible.length) return;

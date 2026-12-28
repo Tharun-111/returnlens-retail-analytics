@@ -10,7 +10,7 @@ Use Python 3 to serve the directory as a static site:
 python3 -m http.server --bind 127.0.0.1 8080
 ```
 
-Open http://127.0.0.1:8080. The sample loads automatically. Import the sample CSV or JSON, filter by SKU, rank by rate or volume, or export the filtered SKU summary. The overview cards always cover the entire extract; only the table and CSV are filtered.
+Open http://127.0.0.1:8080. The sample loads automatically. Import the sample CSV or JSON, filter by SKU and minimum units sold, rank by rate or volume, or export the filtered SKU summary. The minimum-volume filter helps avoid fixating on high rates from tiny samples (it is not a statistical significance test). The overview cards always cover the entire extract; only the table and CSV are filtered.
 
 In the synthetic sample, **2 of 3 orders** had a return and **4 of 12 units** were returned. BAG accounts for 3 returned units at a 30% rate; MUG has a higher rate (50%) but only 1 return. Either could merit investigation for different reasons.
 
