@@ -1,5 +1,7 @@
 # ReturnLens: Retail Returns Analytics
 
+**[Open the deployed ReturnLens dashboard](https://tharun-returnlens.onrender.com/)**. The sample is synthetic and imported files are processed in the browser. The deployed stable version tracks `main`.
+
 An operations dashboard that ranks SKUs by returned units so a retailer can distinguish costly high-volume returns from unusually high rates on small samples. It uses one sales cohort, computes separate unit and order rates, and summarizes return reasons without sending the file anywhere.
 
 ## Try the dashboard
